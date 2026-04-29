@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Book Store</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+header {
+  background: #333;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+input {
+  padding: 7px;
+  width: 200px;
+}
+
+.cart {
+  font-size: 18px;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.book {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+button {
+  background: green;
+  color: white;
+  border: none;
+  padding: 7px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: darkgreen;
+}
+
+#cart-items {
+  padding: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h2>📚 Book Store</h2>
+  <input type="text" id="search" placeholder="Search books...">
+  <div class="cart">🛒 <span id="cart-count">0</span></div>
+</header>
+
+<div id="book-list" class="book-list"></div>
+
+<h2 style="padding-left:20px;">🛒 Cart Items</h2>
+<div id="cart-items"></div>
+
+<script>
+const books = [
+  { id: 1, title: "Harry Potter", price: 500 },
+  { id: 2, title: "The Alchemist", price: 300 },
+  { id: 3, title: "Rich Dad Poor Dad", price: 400 },
+  { id: 4, title: "Atomic Habits", price: 450 },
+  { id: 5, title: "Ikigai", price: 350 }
+];
+
+let cart = [];
+
+// Display Books
+function displayBooks(list) {
+  const bookList = document.getElementById("book-list");
+  bookList.innerHTML = "";
+
+  list.forEach(book => {
+    const div = document.createElement("div");
+    div.className = "book";
+
+    div.innerHTML = `
+      <h3>${book.title}</h3>
+      <p>₹${book.price}</p>
+      <button onclick="addToCart(${book.id})">Add to Cart</button>
+    `;
+
+    bookList.appendChild(div);
+  });
+}
+
+// Add to Cart
+function addToCart(id) {
+  const book = books.find(b => b.id === id);
+  cart.push(book);
+  updateCart();
+}
+
+// Update Cart
+function updateCart() {
+  document.getElementById("cart-count").innerText = cart.length;
+
+  const cartItems = document.getElementById("cart-items");
+  cartItems.innerHTML = "";
+
+  cart.forEach(item => {
+    const p = document.createElement("p");
+    p.innerText = item.title + " - ₹" + item.price;
+    cartItems.appendChild(p);
+  });
+}
+
+// Search
+document.getElementById("search").addEventListener("input", function() {
+  const value = this.value.toLowerCase();
+
+  const filtered = books.filter(book =>
+    book.title.toLowerCase().includes(value)
+  );
+
+  displayBooks(filtered);
+});
+
+// Initial load
+displayBooks(books);
+</script>
+
+</body>
+</html>
